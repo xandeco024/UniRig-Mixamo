@@ -21,6 +21,7 @@ mesh_encoder:
   drop_path: 0.0
   upcast_attention: False
   upcast_softmax: False
+  enable_flash: False  # Disabled for GPU Turing compatibility
   enc_depths: [3, 3, 3, 6, 16]
   enc_channels: [32, 64, 128, 256, 384]
   enc_num_head: [2, 4, 8, 16, 24]
@@ -46,7 +47,7 @@ global_encoder:
   init_scale: 0.25
   qkv_bias: False
   use_checkpoint: False
-  flash: True
+  flash: False  # Disabled for GPU Turing compatibility
   supervision_type: sdf
   query_method: False
   token_num: 1024

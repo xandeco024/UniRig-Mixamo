@@ -229,7 +229,9 @@ class ARSystem(L.LightningModule):
             prediction: List[DetokenizeOutput] = self._predict_step(batch=batch, batch_idx=batch_idx, dataloader_idx=dataloader_idx)
             return prediction
         except Exception as e:
-            print(str(e))
+            print(f"❌ ERROR in predict_step: {str(e)}")
+            import traceback
+            traceback.print_exc()
             return []
     
     def configure_optimizers(self) -> Dict:
